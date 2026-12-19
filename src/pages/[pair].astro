@@ -54,9 +54,9 @@ const { pair, from, to, name } = Astro.props;
 const fromObj = currencyData[from] || { symbol: from, name: from };
 const toObj = currencyData[to] || { symbol: to, name: to };
 
-const pageTitle = `Convert ${from} to ${to} (${name}) Live Rates | CurrencieConv`;
-const metaDescription = `Convert ${from} to ${to} with real-time live exchange rates. See exact 1 ${from} to ${to} rate today, conversion chart tables, and free online calculator by CurrencieConv.`;
-const keywords = `${from} to ${to}, 1 ${from} to ${to}, convert ${from} to ${to}, ${from.toLowerCase()} to ${to.toLowerCase()} rate, live ${from} ${to} exchange rate`;
+const pageTitle = `${from} to ${to} Today - Live ${name} Rate | CurrencieConv`;
+const metaDescription = `Check live ${from} to ${to} (${from}/${to}) exchange rate today. Instant ${name} calculator, ${from} to ${to} conversion table, and zero-markup mid-market rates.`;
+const keywords = `${from} to ${to}, ${from}/${to}, ${from}/${to} today, 1 ${from} to ${to}, convert ${from} to ${to}, ${from.toLowerCase()} to ${to.toLowerCase()} rate, live ${from} ${to} exchange rate`;
 
 const schemaMarkup = JSON.stringify({
   "@context": "https://schema.org",
@@ -81,7 +81,7 @@ const presetAmounts = [1, 5, 10, 25, 50, 100, 500, 1000];
   currentPath={`/${pair}`}
   schemaMarkup={schemaMarkup}
 >
-  <div class="py-8 sm:py-12 px-4 sm:px-6">
+  <div id="pair-page-root" data-from={from} data-to={to} class="py-8 sm:py-12 px-4 sm:px-6">
     <div class="container-app max-w-5xl mx-auto">
       
       <!-- Pair Header -->
@@ -91,15 +91,15 @@ const presetAmounts = [1, 5, 10, 25, 50, 100, 500, 1000];
           Live Exchange Rate Pair
         </div>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 text-primary">
-          Convert {from} to {to}
+          {from} to {to} — Convert {name}
         </h1>
         <p class="text-sm sm:text-base text-body max-w-2xl mx-auto">
-          Real-time mid-market exchange rate for <strong>{name} ({from} / {to})</strong>. Updated live every 60 seconds.
+          Real-time mid-market exchange rate for <strong>{name} ({from}/{to})</strong>. Updated live every 60 seconds.
         </p>
       </div>
 
       <!-- Main Converter Component pre-configured for pair -->
-      <CurrencyConverter />
+      <CurrencyConverter defaultFrom={from} defaultTo={to} hideHero={true} />
 
       <!-- Quick Conversion Reference Table -->
       <div class="mt-12 max-w-3xl mx-auto">
@@ -188,8 +188,9 @@ const presetAmounts = [1, 5, 10, 25, 50, 100, 500, 1000];
   </div>
 
   <script>
-    const fromPair = "{from}";
-    const toPair = "{to}";
+    const rootEl = document.getElementById('pair-page-root');
+    const fromPair = rootEl?.getAttribute('data-from') || 'USD';
+    const toPair = rootEl?.getAttribute('data-to') || 'INR';
 
     async function loadPairTables() {
       try {

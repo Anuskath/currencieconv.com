@@ -34,6 +34,7 @@ const normalizedPath = currentPath === '/'
 		? currentPath 
 		: `${currentPath}/`;
 
+const isLocalizedHome = ['/', '/es/', '/pt/', '/fr/', '/de/'].includes(normalizedPath);
 const fullCanonical = canonicalUrl || `${siteUrl}${normalizedPath}`;
 const ogImageUrl = `${siteUrl}/og-image.png`;
 
@@ -83,12 +84,21 @@ const ogLocale = localeMap[lang] || 'en_US';
 		<link rel="canonical" href={fullCanonical} />
 
 		<!-- International SEO Hreflang Tags -->
-		<link rel="alternate" hreflang="x-default" href="https://www.currencieconv.com/" />
-		<link rel="alternate" hreflang="en" href="https://www.currencieconv.com/" />
-		<link rel="alternate" hreflang="es" href="https://www.currencieconv.com/es/" />
-		<link rel="alternate" hreflang="pt" href="https://www.currencieconv.com/pt/" />
-		<link rel="alternate" hreflang="fr" href="https://www.currencieconv.com/fr/" />
-		<link rel="alternate" hreflang="de" href="https://www.currencieconv.com/de/" />
+		{isLocalizedHome ? (
+			<>
+				<link rel="alternate" hreflang="x-default" href="https://www.currencieconv.com/" />
+				<link rel="alternate" hreflang="en" href="https://www.currencieconv.com/" />
+				<link rel="alternate" hreflang="es" href="https://www.currencieconv.com/es/" />
+				<link rel="alternate" hreflang="pt" href="https://www.currencieconv.com/pt/" />
+				<link rel="alternate" hreflang="fr" href="https://www.currencieconv.com/fr/" />
+				<link rel="alternate" hreflang="de" href="https://www.currencieconv.com/de/" />
+			</>
+		) : (
+			<>
+				<link rel="alternate" hreflang="x-default" href={fullCanonical} />
+				<link rel="alternate" hreflang="en" href={fullCanonical} />
+			</>
+		)}
 		
 		<!-- Open Graph / Facebook Meta Tags -->
 		<meta property="og:type" content={ogType} />
